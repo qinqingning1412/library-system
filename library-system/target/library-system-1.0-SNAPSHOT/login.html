@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>登录 - 图书借阅系统</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            background: #f5f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #2b2f36;
+        }
+        .box {
+            background: #fff;
+            padding: 44px 40px;
+            border-radius: 12px;
+            border: 1px solid #eef0f4;
+            box-shadow: 0 2px 12px rgba(31, 45, 61, .06);
+            width: 360px;
+        }
+        h2 {
+            text-align: center;
+            color: #1f2d3d;
+            margin: 0 0 6px;
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+        .sub { text-align: center; color: #98a1ad; font-size: 13px; margin-bottom: 24px; }
+        .field { position: relative; }
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            margin: 8px 0;
+            border: 1px solid #dde2ea;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .15s;
+        }
+        input:focus { border-color: #2f54eb; }
+        .eye {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #98a1ad;
+            font-size: 13px;
+            user-select: none;
+        }
+        .eye:hover { color: #2f54eb; }
+        button {
+            width: 100%;
+            padding: 11px;
+            background: #2f54eb;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 12px;
+            transition: background .15s;
+        }
+        button:hover { background: #4c6ef5; }
+        button:disabled { background: #a5b4fc; cursor: not-allowed; }
+        .err {
+            display: none;
+            background: #fdf1f1;
+            border: 1px solid #f3c8c8;
+            color: #c93737;
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .tip { color: #b6bcc6; font-size: 12px; text-align: center; margin-top: 16px; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>图书借阅系统</h2>
+    <p class="sub">请使用您的账号登录</p>
+    <!-- 登录失败不再跳裸文字页：错误信息就地显示在框内 -->
+    <div id="err" class="err"></div>
+    <form action="login" method="post" onsubmit="return doSubmit(this)">
+        <div class="field"><input type="text" name="username" placeholder="用户名" required autofocus></div>
+        <div class="field">
+            <input type="password" name="password" id="pwd" placeholder="密码" required>
+            <span class="eye" onclick="togglePwd()">显示</span>
+        </div>
+        <button type="submit" id="loginBtn">登 录</button>
+    </form>
+    <p class="tip">测试账号：admin / 123456，student / 123456</p>
+</div>
+<script>
+    // 根据 URL 参数显示对应错误提示
+    var msgs = {
+        '1': '用户名或密码错误，请重新输入。',
+        'disabled': '账号已停用（违规累计 3 次），请联系管理员。',
+        'empty': '用户名和密码不能为空。',
+        'sys': '系统繁忙，请稍后重试。'
+    };
+    var code = new URLSearchParams(location.search).get('error');
+    if (code && msgs[code]) {
+        var box = document.getElementById('err');
+        box.textContent = msgs[code];
+        box.style.display = 'block';
+    }
+    // 密码可见切换
+    function togglePwd() {
+        var pwd = document.getElementById('pwd');
+        var eye = document.querySelector('.eye');
+        var show = pwd.type === 'password';
+        pwd.type = show ? 'text' : 'password';
+        eye.textContent = show ? '隐藏' : '显示';
+    }
+    // 防重复提交：点击后按钮置灰
+    function doSubmit(form) {
+        var btn = document.getElementById('loginBtn');
+        btn.disabled = true;
+        btn.textContent = '登录中…';
+        return true;
+    }
+</script>
+</body>
+</html>
